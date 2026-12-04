@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>MyScores | Sports Dashboard</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="shell top-inner">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">///</span> MyScores</a>
+    <span class="region">GREENVILLE, OHIO</span>
+    <button id="theme" type="button">Light mode</button>
+  </div></header>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">THE GREENVILLE SPORTS DASHBOARD</div>
+      <h1>Game<span>day.</span></h1>
+      <p>Scores, schedules and where to watch.</p>
+    </section>
+    <nav id="nav" aria-label="Sports"></nav>
+    <div class="layout">
+      <section class="board" aria-labelledby="title">
+        <div class="heading"><h2 id="title">NFL Scoreboard</h2><button id="refresh">↻ Refresh</button></div>
+        <p id="freshness" role="status"></p>
+        <div id="filters">
+          <div class="week-select"><button id="previous" aria-label="Previous week">‹</button><label>Week of <input id="date" type="date"></label><button id="next" aria-label="Next week">›</button></div>
+          <label>Game state <select id="state"><option value="">All games</option><option>Live</option><option>Upcoming</option><option>Postponed</option><option>Final</option></select></label>
+        </div>
+        <div id="content"></div>
+      </section>
+      <aside>
+        <section class="panel"><h2>Your teams</h2><p class="muted">Follow teams to see their games in Favorites.</p><div id="favorites"></div>
+          <form id="favorite-form"><label for="team">Add a team</label><div class="form-row"><input id="team" required maxlength="60" list="team-list" placeholder="Search or enter a team"><datalist id="team-list"></datalist><button aria-label="Add favorite" type="submit">+</button></div></form>
+        </section>
+        <section class="panel highlights"><div class="eyebrow">AROUND DARKE COUNTY</div><h2>Regional highlights</h2><div id="highlights"></div></section>
+      </aside>
+    </div>
+    <footer>MyScores &nbsp; / &nbsp; All kickoff times Eastern <a href="https://github.com/nflverse/nflverse-data">NFL data by nflverse</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+  </main>
+  <main class="overlay" aria-label="OBS scoreboard"><div id="overlay-content"></div></main>
+</body>
+</html>

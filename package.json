@@ -1,0 +1,1 @@
+{"name":"myscores","private":true,"type":"module","scripts":{"start":"node scripts/serve.mjs","refresh":"node scripts/update-nfl.mjs"}}
