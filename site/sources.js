@@ -23,7 +23,7 @@ export const sections = {
   mbb: { label: "NCAA Men’s Basketball", title: "NCAA Men’s Basketball", widget: ["Men’s NCAA basketball fixtures · SportBusy", "https://www.sportbusy.com/embed/season?league=ncaab"], links: [
     ["Division I scoreboard", "Live games, results and schedule · NCAA", "https://www.ncaa.com/scoreboard/basketball-men/d1"]
   ] },
-  ohio: { label: "Ohio HS Football", title: "Ohio High School Football", widget: ["Regional scoreboard · ScoreStream", "https://scorestream.com/widgets/scoreboards/horz?userWidgetId=64887"], links: [
+  ohio: { label: "Ohio HS Football", title: "Ohio High School Football", links: [
     ["Official live championship scoreboard", "OHSAA live game status and results · GameDay Preps", "https://www.gamedaypreps.com/live/index.php?tournid=e9eebcef-d7c3-11f1-913c-06d927c09c2b"],
     ["Ohio live scoreboard", "Statewide scores · OHSFB / ScoreStream", "https://ohsfb.com/live-scoreboard"],
     ["Greenville varsity football", "Green Wave schedule and scores", greenville + "sport/football/boys/?tab=schedule"],

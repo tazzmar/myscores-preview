@@ -39,6 +39,13 @@ h2{font-size:24px;letter-spacing:-.035em}
 .team-name{font-weight:680;overflow-wrap:anywhere}.score{margin-left:auto;font-size:20px;font-variant-numeric:tabular-nums}.team-row button{border:0;background:none;padding:4px;line-height:1}
 .game-foot{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;color:var(--muted)}
 .panel+.panel{margin-top:16px}.panel h2{font-size:20px}.panel p{margin:5px 0 12px}
+.regional-scoreboard{margin-bottom:24px;padding:12px 16px}
+.regional-scoreboard h2{margin-bottom:8px}
+.scorestream-hint{display:none}
+@media(max-width:1010px){.scorestream-hint{display:block}}
+.scorestream-scroll{overflow-x:auto;position:relative;border-radius:5px}
+.regional-scoreboard .scorestream-widget-container{min-width:900px;min-height:160px;position:relative}
+.regional-scoreboard iframe{display:block;width:100%;max-width:100%;min-height:160px;border:0}
 #favorites{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 15px}#favorites button{font-size:12px}
 #favorite-form label{display:block;font-size:13px;margin-bottom:5px}#team{width:100%;min-width:0}
 .source-link{display:block;text-decoration:none;margin-bottom:8px}.source-link strong{display:block}.source-link small{color:var(--muted)}.source-link:hover{border-color:var(--accent)}
