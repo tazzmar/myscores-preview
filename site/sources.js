@@ -11,6 +11,7 @@ export const ohioFinals = [
 const greenville = "https://www.greenvillegreenwavesports.com/";
 const sportBusy = "https://www.sportbusy.com";
 const daily = league => sportBusy + "/embed?hideEvents=1&league=" + league;
+const season = league => sportBusy + "/embed/season?tz=America%2FNew_York&league=" + league;
 export const highlights = [
   ["Ohio football state finals", "Dec. 3–5, 2026 · Canton · OHSAA", championship],
   ["Greenville Green Wave", "Schedules, results and school sports news", greenville],
@@ -25,9 +26,9 @@ export const sections = {
   ] },
   standings: { label: "NFL Standings", title: "NFL Standings" },
   cfb: { label: "NCAA Football", title: "NCAA Football", widgets: [
-    ["FBS scores and game status", daily("cfb")],
-    ["FBS season schedule", sportBusy + "/embed/season?league=cfb"],
-    ["FCS season schedule", sportBusy + "/embed/season?league=fcs"]
+    ["FBS season schedule", season("cfb")],
+    ["FBS scores and game status", daily("ncaaf")],
+    ["FCS season schedule", season("fcs")]
   ], links: [
     ["FBS scoreboard", "Live games, results and schedule · NCAA", "https://www.ncaa.com/scoreboard/football/fbs"],
     ["FCS scoreboard", "Live games, results and schedule · NCAA", "https://www.ncaa.com/scoreboard/football/fcs"],
@@ -35,8 +36,8 @@ export const sections = {
     ["FCS conference standings", "Conference and overall records · NCAA", "https://www.ncaa.com/standings/football/fcs"]
   ] },
   mbb: { label: "NCAA Men’s Basketball", title: "NCAA Men’s Basketball", widgets: [
-    ["Division I scores and game status", daily("ncaab")],
-    ["Division I season schedule", sportBusy + "/embed/season?league=ncaab"]
+    ["Division I scores and game status", daily("ncaam")],
+    ["Division I season schedule", season("ncaab")]
   ], links: [
     ["Division I scoreboard", "Live games, results and schedule · NCAA", "https://www.ncaa.com/scoreboard/basketball-men/d1"],
     ["Division I conference standings", "Conference and overall records · NCAA", "https://www.ncaa.com/standings/basketball-men/d1"]
@@ -50,8 +51,8 @@ export const sections = {
   guide: { label: "Watch Guide", title: "Greenville Watch Guide", widgets: [
     ["Today’s sports schedule", sportBusy + "/embed?hideEvents=1"],
     ["NFL schedule", daily("nfl")],
-    ["College football schedule", daily("cfb")],
-    ["Men’s college basketball schedule", daily("ncaab")]
+    ["College football schedule", season("cfb")],
+    ["Men’s college basketball schedule", daily("ncaam")]
   ], links: [
     ["Greenville, OH TV listings", "Local over-the-air, cable and streaming lineups · TV Passport", "https://www.tvpassport.com/lineups/browse/us/oh/38918/greenville"],
     ["Weekly NFL TV coverage maps", "Check the Dayton market for Sunday CBS and FOX assignments · 506 Sports", "https://506sports.com/"],
