@@ -5,7 +5,7 @@ const response = await fetch(upstream, { signal: AbortSignal.timeout(20000) });
 if (!response.ok) throw new Error("nflverse HTTP " + response.status);
 const [header, ...rows] = (await response.text()).trim().split(/\r?\n/);
 const columns = header.split(",");
-const required = ["game_id", "season", "gameday", "gametime", "away_team", "home_team", "away_score", "home_score"];
+const required = ["game_id", "season", "game_type", "gameday", "gametime", "away_team", "home_team", "away_score", "home_score"];
 for (const field of required) {
   if (!columns.includes(field)) throw new Error("Missing nflverse field: " + field);
 }
@@ -25,7 +25,8 @@ for (const row of rows) {
   const awayScore = points("away_score");
   const homeScore = points("home_score");
   games.push({
-    id: field("game_id"), date, time: field("gametime"), away, home, awayScore, homeScore,
+    id: field("game_id"), season: Number(field("season")), type: field("game_type"),
+    date, time: field("gametime"), away, home, awayScore, homeScore,
     state: awayScore !== null && homeScore !== null ? "Final" : null
   });
 }

@@ -51,6 +51,15 @@ h2{font-size:24px;letter-spacing:-.035em}
 .source-link{display:block;text-decoration:none;margin-bottom:8px}.source-link strong{display:block}.source-link small{color:var(--muted)}.source-link:hover{border-color:var(--accent)}
 .highlights h2{margin:6px 0 9px}.highlights .source-link{padding:10px;background:var(--surface-2)}
 .source-widget{display:block;width:100%;height:420px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.widget-panel{margin-bottom:16px}.widget-panel p{margin-top:6px}
+.widget-choice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.widget-choice select{max-width:100%}
+.standings-note{margin-bottom:12px}
+.standings-table{width:100%;border:1px solid var(--line);border-spacing:0;background:var(--surface);border-radius:0 0 8px 8px}
+.standings-table caption{padding:8px 10px;text-align:left;font-weight:750;background:var(--surface-2);border-radius:8px 8px 0 0}
+.standings-table th,.standings-table td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+.standings-table td{font-variant-numeric:tabular-nums}.standings-table tbody th{font-weight:500}
+.standings-table tbody tr:last-child>*{border-bottom:0}
+#content>.games+.source-link{margin-top:12px}
 .finals{margin-bottom:12px}.finals ul{padding:0;list-style:none}.finals li{display:grid;gap:2px;padding:8px 0;border-top:1px solid var(--line)}
 footer{margin:22px 0;padding:14px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px}
 .overlay{display:none}body.obs{background:transparent;padding:12px}body.obs>.top,body.obs>.shell{display:none}body.obs .overlay{display:block}.overlay .game{width:min(440px,100%);border-top:4px solid var(--accent)}

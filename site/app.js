@@ -1,4 +1,4 @@
-import { championship, highlights, ohioFinals, sections, teams } from "./sources.js";
+import { championship, divisions, highlights, ohioFinals, sections, teams } from "./sources.js";
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -45,12 +45,66 @@ function sourceLink([title, detail, url]) {
   node.append(tag("strong", title), tag("small", detail));
   return node;
 }
-function sourceWidget([title, url]) {
+function sourceWidget(widgets) {
+  const panel = tag("section", null, "widget-panel");
   const frame = tag("iframe", null, "source-widget");
-  frame.title = title;
-  frame.src = url;
   frame.loading = "lazy";
-  return frame;
+  const setWidget = index => {
+    const [title, url] = widgets[index];
+    frame.title = title + " · SportBusy";
+    frame.src = url;
+  };
+  if (widgets.length > 1) {
+    const label = tag("label", "Show ", "widget-choice");
+    const select = tag("select");
+    for (const [title] of widgets) select.append(tag("option", title));
+    select.onchange = () => setWidget(select.selectedIndex);
+    label.append(select);
+    panel.append(label);
+  }
+  setWidget(0);
+  const credit = tag("p", "Scores and schedules by ", "muted");
+  credit.append(link("SportBusy", "https://www.sportbusy.com/"));
+  panel.append(frame, credit);
+  return panel;
+}
+function standingsBoard(games, season) {
+  const grid = tag("div", null, "games");
+  const records = new Map(Object.keys(teams).map(code => [code, { code, w: 0, l: 0, t: 0 }]));
+  for (const { away, home, awayScore, homeScore } of games) {
+    if (!records.has(away) || !records.has(home)) continue;
+    const awayResult = awayScore === homeScore ? "t" : awayScore > homeScore ? "w" : "l";
+    const homeResult = awayResult === "t" ? "t" : awayResult === "w" ? "l" : "w";
+    records.get(away)[awayResult]++;
+    records.get(home)[homeResult]++;
+  }
+  const percentage = ({ w, l, t }) => (w + t / 2) / (w + l + t || 1);
+  for (const [division, codes] of Object.entries(divisions)) {
+    const table = tag("table", null, "standings-table");
+    table.append(tag("caption", division));
+    const header = table.createTHead().insertRow();
+    for (const label of ["Team", "W", "L", "T", "Pct"]) {
+      const cell = tag("th", label);
+      cell.scope = "col";
+      header.append(cell);
+    }
+    const body = table.createTBody();
+    const entries = codes.map(code => records.get(code)).sort((a, b) =>
+      percentage(b) - percentage(a) || teams[a.code].localeCompare(teams[b.code]));
+    for (const entry of entries) {
+      const row = body.insertRow();
+      const team = tag("th", teams[entry.code]);
+      team.scope = "row";
+      row.append(team);
+      for (const value of [entry.w, entry.l, entry.t, percentage(entry).toFixed(3)]) row.append(tag("td", value));
+    }
+    grid.append(table);
+  }
+  return [
+    tag("p", season + " regular season · Sorted by win percentage, then team name.", "standings-note muted"),
+    grid,
+    sourceLink(["Official NFL standings", "League tiebreakers and playoff seeding", "https://www.nfl.com/standings/"])
+  ];
 }
 function finalsSchedule() {
   const panel = tag("section", null, "panel finals");
@@ -137,13 +191,15 @@ function render() {
   const section = sections[key];
   for (const button of $("nav").children) button.setAttribute("aria-current", String(button.dataset.section === key));
   $("title").textContent = section.title;
-  $("filters").hidden = $("refresh").hidden = Boolean(section.links);
+  $("refresh").hidden = Boolean(section.links);
+  $("filters").hidden = Boolean(section.links) || key === "standings";
   if (section.links) {
-    $("freshness").textContent = key === "guide" ? "Check your provider for current times and availability." : "Open a source for current scores and schedules.";
+    $("freshness").textContent = key === "guide" ? "Find game times here and confirm Greenville-area channels and streaming availability with your provider." :
+      section.widgets ? "Scores and times update in the provider’s widget." : "Open a source for current scores and schedules.";
     if (renderedSection !== key) {
       const nodes = section.links.map(sourceLink);
       if (key === "ohio") nodes.unshift(finalsSchedule());
-      if (section.widget) nodes.push(sourceWidget(section.widget));
+      if (section.widgets) nodes.splice(key === "guide" ? 2 : 0, 0, sourceWidget(section.widgets));
       $("content").replaceChildren(...nodes);
     }
     renderedSection = key;
@@ -154,6 +210,15 @@ function render() {
   const freshness = stamp ? (snapshot.updatedAt ? "Source updated " : "Snapshot checked ") + checkedTime.format(new Date(stamp)) + " ET" : "";
   $("freshness").textContent = fault ? "Refresh unavailable. " + (stamp ? "Showing last snapshot · " + freshness : "Try again shortly.") :
     freshness ? freshness + " · nflverse schedules and final scores" : "Loading NFL schedule…";
+  if (key === "standings") {
+    const regularSeason = (snapshot?.games ?? []).filter(game => game.type === "REG");
+    const season = Math.max(...regularSeason.map(game => game.season));
+    const finals = regularSeason.filter(game => game.season === season && game.state === "Final");
+    $("content").replaceChildren(...(Number.isFinite(season) ? standingsBoard(finals, season) :
+      [tag("p", fault ? "NFL standings are unavailable." : snapshot ?
+        "Standings will appear with the next NFL snapshot." : "Loading NFL standings…", "empty")]));
+    return;
+  }
   const start = weekStart($("date").value || today());
   const end = shift(start, 7);
   const selectedState = $("state").value;
