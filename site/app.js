@@ -1,4 +1,4 @@
-import { highlights, sections, teams } from "./sources.js";
+import { championship, highlights, ohioFinals, sections, teams } from "./sources.js";
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -25,6 +25,7 @@ let favorites = load("favorites", []);
 let snapshot;
 let busy = false;
 let fault = false;
+let renderedSection;
 let theme = load("theme", matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
 const sectionKey = () => Object.hasOwn(sections, location.hash.slice(1)) ? location.hash.slice(1) : "nfl";
 
@@ -43,6 +44,27 @@ function sourceLink([title, detail, url]) {
   const node = link(null, url, "source-link");
   node.append(tag("strong", title), tag("small", detail));
   return node;
+}
+function sourceWidget([title, url]) {
+  const frame = tag("iframe", null, "source-widget");
+  frame.title = title;
+  frame.src = url;
+  frame.loading = "lazy";
+  return frame;
+}
+function finalsSchedule() {
+  const panel = tag("section", null, "panel finals");
+  panel.append(tag("h2", "2026 State Championships"),
+    tag("p", "Canton, Ohio · Snapshot verified Dec. 3, 2026 · All times Eastern", "muted"));
+  const list = tag("ul");
+  for (const [division, time, matchup, final] of ohioFinals) {
+    const row = tag("li");
+    row.append(tag("strong", "Division " + division + " · " + time),
+      tag("span", (final ? "Final · " : "") + matchup));
+    list.append(row);
+  }
+  panel.append(list, link("Official pairings and updated results ↗", championship));
+  return panel;
 }
 function gameState(game) {
   if (game.state) return game.state;
@@ -118,9 +140,16 @@ function render() {
   $("filters").hidden = $("refresh").hidden = Boolean(section.links);
   if (section.links) {
     $("freshness").textContent = key === "guide" ? "Check your provider for current times and availability." : "Open a source for current scores and schedules.";
-    $("content").replaceChildren(...section.links.map(sourceLink));
+    if (renderedSection !== key) {
+      const nodes = section.links.map(sourceLink);
+      if (key === "ohio") nodes.unshift(finalsSchedule());
+      if (section.widget) nodes.push(sourceWidget(section.widget));
+      $("content").replaceChildren(...nodes);
+    }
+    renderedSection = key;
     return;
   }
+  renderedSection = key;
   const stamp = snapshot?.updatedAt ?? snapshot?.checkedAt;
   const freshness = stamp ? (snapshot.updatedAt ? "Source updated " : "Snapshot checked ") + checkedTime.format(new Date(stamp)) + " ET" : "";
   $("freshness").textContent = fault ? "Refresh unavailable. " + (stamp ? "Showing last snapshot · " + freshness : "Try again shortly.") :

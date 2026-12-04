@@ -43,6 +43,8 @@ h2{font-size:24px;letter-spacing:-.035em}
 #favorite-form label{display:block;font-size:13px;margin-bottom:5px}#team{width:100%;min-width:0}
 .source-link{display:block;text-decoration:none;margin-bottom:8px}.source-link strong{display:block}.source-link small{color:var(--muted)}.source-link:hover{border-color:var(--accent)}
 .highlights h2{margin:6px 0 9px}.highlights .source-link{padding:10px;background:var(--surface-2)}
+.source-widget{display:block;width:100%;height:420px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.finals{margin-bottom:12px}.finals ul{padding:0;list-style:none}.finals li{display:grid;gap:2px;padding:8px 0;border-top:1px solid var(--line)}
 footer{margin:22px 0;padding:14px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px}
 .overlay{display:none}body.obs{background:transparent;padding:12px}body.obs>.top,body.obs>.shell{display:none}body.obs .overlay{display:block}.overlay .game{width:min(440px,100%);border-top:4px solid var(--accent)}
 @media(max-width:1000px){.shell{width:calc(100% - 32px)}.layout{grid-template-columns:minmax(0,1fr) 245px}.games{grid-template-columns:1fr}}

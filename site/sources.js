@@ -1,4 +1,13 @@
 export const championship = "https://www.ohsaa.org/Sports-Tournaments/Football/Football-2026/2026-OHSAA-Football-Tournament-Coverage";
+export const ohioFinals = [
+  ["II", "Dec. 3 · 7:00 PM", "Bishop Watterson 54 · Cincinnati Anderson 20", true],
+  ["V", "Dec. 4 · 10:30 AM", "Ironton vs. Perry"],
+  ["III", "Dec. 4 · 3:00 PM", "Tipp City Tippecanoe vs. Youngstown Ursuline"],
+  ["I", "Dec. 4 · 7:30 PM", "Cincinnati Princeton vs. Lakewood St. Edward"],
+  ["VII", "Dec. 5 · 10:30 AM", "Marion Local vs. Danville"],
+  ["VI", "Dec. 5 · 3:00 PM", "Canfield South Range vs. Liberty Center"],
+  ["IV", "Dec. 5 · 7:30 PM", "Gnadenhutten Indian Valley vs. Shelby"]
+];
 const greenville = "https://www.greenvillegreenwavesports.com/";
 export const highlights = [
   ["Ohio football state finals", "Dec. 3–5, 2026 · Canton · OHSAA", championship],
@@ -7,15 +16,15 @@ export const highlights = [
 ];
 export const sections = {
   nfl: { label: "NFL", title: "NFL Scoreboard" },
-  cfb: { label: "NCAA Football", title: "NCAA Football", links: [
+  cfb: { label: "NCAA Football", title: "NCAA Football", widget: ["FBS fixtures · SportBusy", "https://www.sportbusy.com/embed/season?league=cfb"], links: [
     ["FBS scoreboard", "Live games, results and schedule · NCAA", "https://www.ncaa.com/scoreboard/football/fbs"],
     ["FCS scoreboard", "Live games, results and schedule · NCAA", "https://www.ncaa.com/scoreboard/football/fcs"]
   ] },
-  mbb: { label: "NCAA Men’s Basketball", title: "NCAA Men’s Basketball", links: [
+  mbb: { label: "NCAA Men’s Basketball", title: "NCAA Men’s Basketball", widget: ["Men’s NCAA basketball fixtures · SportBusy", "https://www.sportbusy.com/embed/season?league=ncaab"], links: [
     ["Division I scoreboard", "Live games, results and schedule · NCAA", "https://www.ncaa.com/scoreboard/basketball-men/d1"]
   ] },
-  ohio: { label: "Ohio HS Football", title: "Ohio High School Football", links: [
-    ...highlights.slice(0, 1),
+  ohio: { label: "Ohio HS Football", title: "Ohio High School Football", widget: ["Regional scoreboard · ScoreStream", "https://scorestream.com/widgets/scoreboards/horz?userWidgetId=64887"], links: [
+    ["Official live championship scoreboard", "OHSAA live game status and results · GameDay Preps", "https://www.gamedaypreps.com/live/index.php?tournid=e9eebcef-d7c3-11f1-913c-06d927c09c2b"],
     ["Ohio live scoreboard", "Statewide scores · OHSFB / ScoreStream", "https://ohsfb.com/live-scoreboard"],
     ["Greenville varsity football", "Green Wave schedule and scores", greenville + "sport/football/boys/?tab=schedule"],
     ["OHSAA football tournaments", "Playoff brackets and championship results", "https://www.ohsaa.org/sports/football/tournaments"]
@@ -23,8 +32,13 @@ export const sections = {
   guide: { label: "Watch Guide", title: "Greenville Watch Guide", links: [
     ["Greenville, OH TV listings", "Local over-the-air, cable and streaming lineups · TV Passport", "https://www.tvpassport.com/lineups/browse/us/oh/38918/greenville"],
     ["Ohio state finals on Spectrum", "Spectrum News 1 and streaming coverage · OHSAA", championship],
+    ["OHSAA.tv", "Ohio postseason streaming", "https://ohsaa.tv/"],
     ["Green Wave broadcasts", "School streaming schedule", greenville + "broadcasts"],
     ["WTGR 97.5 FM", "Local radio and regional high school play-by-play", "https://wtgr.com/"]
+  ] },
+  live: { label: "Live Now", title: "Live Scores", widget: ["Games in progress · SportBusy", "https://www.sportbusy.com/embed/live"], links: [
+    ["NFL live scores", "NFL scoreboard and current game status", "https://www.nfl.com/scores/"],
+    ["Ohio championship live scores", "OHSAA coverage and official live statistics", championship]
   ] },
   favorites: { label: "★ Favorites", title: "Favorite Teams" }
 };
